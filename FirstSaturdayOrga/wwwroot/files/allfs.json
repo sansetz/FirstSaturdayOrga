@@ -971,5 +971,125 @@
     "agentsRes": 33,
     "apEnl": 13937692,
     "apRes": 35603636
+  },
+  {
+    "year": 2026,
+    "month": 6,
+    "city": "Tilburg",
+    "province": "Noord-Brabant",
+    "agentsEnl": 32,
+    "agentsRes": 42,
+    "apEnl": 25159550,
+    "apRes": 20971056
+  },
+  {
+    "year": 2026,
+    "month": 7,
+    "city": "Zutphen",
+    "province": "Gelderland",
+    "agentsEnl": 40,
+    "agentsRes": 48,
+    "apEnl": 24880022,
+    "apRes": 25205808
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "city": "Amsterdam",
+    "province": "Noord-Holland",
+    "agentsEnl": 42,
+    "agentsRes": 28,
+    "apEnl": 16413730,
+    "apRes": 9502708
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "city": "Schiedam",
+    "province": "Zuid-Holland",
+    "agentsEnl": 8,
+    "agentsRes": 24,
+    "apEnl": 2875870,
+    "apRes": 8125218
+  },
+  {
+    "year": 2026,
+    "month": 8,
+    "city": "Delden",
+    "province": "Overijssel",
+    "agentsEnl": 12,
+    "agentsRes": 19,
+    "apEnl": 7585796,
+    "apRes": 6463098
+  },
+  {
+    "year": 2026,
+    "month": 9,
+    "city": "Enschede",
+    "province": "Overijssel",
+    "agentsEnl": 9,
+    "agentsRes": 18,
+    "apEnl": 3535580,
+    "apRes": 6257964
+  },
+  {
+    "year": 2026,
+    "month": 9,
+    "city": "Middelburg",
+    "province": "Zeeland",
+    "agentsEnl": 22,
+    "agentsRes": 33,
+    "apEnl": 24404046,
+    "apRes": 19934266
+  },
+  {
+    "year": 2026,
+    "month": 10,
+    "city": "Hoorn",
+    "province": "Noord-Holland",
+    "agentsEnl": 30,
+    "agentsRes": 37,
+    "apEnl": 17666604,
+    "apRes": 18245790
+  },
+  {
+    "year": 2026,
+    "month": 10,
+    "city": "Schiedam",
+    "province": "Zuid-Holland",
+    "agentsEnl": 4,
+    "agentsRes": 22,
+    "apEnl": 2847654,
+    "apRes": 3080452
+  },
+  {
+    "year": 2026,
+    "month": 11,
+    "city": "Liempde",
+    "province": "Noord-Brabant",
+    "agentsEnl": 19,
+    "agentsRes": 26,
+    "apEnl": 5272370,
+    "apRes": 7304169
+  },
+  {
+    "year": 2026,
+    "month": 11,
+    "city": "Lochem",
+    "province": "Gelderland",
+    "agentsEnl": 26,
+    "agentsRes": 34,
+    "apEnl": 8953784,
+    "apRes": 10530918
+  },
+  {
+    "year": 2026,
+    "month": 12,
+    "city": "Amersfoort",
+    "province": "Utrecht",
+    "agentsEnl": 42,
+    "agentsRes": 52,
+    "apEnl": 76161493,
+    "apRes": 83280086
   }
 ]

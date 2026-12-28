@@ -80,19 +80,24 @@
     "topPct": 53
   },
   {
+    "name": "Delden",
+    "leftPct": 84,
+    "topPct": 46.5
+  },
+  {
     "name": "Deventer",
     "leftPct": 71.2,
     "topPct": 46.9
   },
   {
-    "name": "Doetinchem",
-    "leftPct": 74.1,
-    "topPct": 56.7
-  },
-  {
     "name": "Den Helder",
     "leftPct": 37.3,
     "topPct": 23.7
+  },
+  {
+    "name": "Doetinchem",
+    "leftPct": 74.1,
+    "topPct": 56.7
   },
   {
     "name": "Dordrecht",
@@ -160,6 +165,11 @@
     "topPct": 45.8
   },
   {
+    "name": "Hoorn",
+    "leftPct": 44.4,
+    "topPct": 34.1
+  },
+  {
     "name": "IJsselstein",
     "leftPct": 44.4,
     "topPct": 54.1
@@ -185,6 +195,16 @@
     "topPct": 50.8
   },
   {
+    "name": "Liempde",
+    "leftPct": 52.2,
+    "topPct": 70.5
+  },
+  {
+    "name": "Lochem",
+    "leftPct": 77.2,
+    "topPct": 50.5
+  },
+  {
     "name": "Maastricht",
     "leftPct": 60.3,
     "topPct": 95.3
@@ -195,6 +215,11 @@
     "topPct": 29.5
   },
   {
+    "name": "Middelburg",
+    "leftPct": 7,
+    "topPct": 78
+  },
+  {
     "name": "Nijmegen",
     "leftPct": 63.4,
     "topPct": 60.8
@@ -203,6 +228,11 @@
     "name": "Nijverdal",
     "leftPct": 78.2,
     "topPct": 43.4
+  },
+  {
+    "name": "Oirschot",
+    "leftPct": 52.9,
+    "topPct": 74.1
   },
   {
     "name": "Purmerend",
@@ -268,6 +298,11 @@
     "name": "Zaanstad",
     "leftPct": 37.5,
     "topPct": 40.1
+  },
+  {
+    "name": "Zutphen",
+    "leftPct": 71.2,
+    "topPct": 51.9
   },
   {
     "name": "Zwolle",

@@ -13,12 +13,35 @@
     padding: .5rem calc(env(safe-area-inset-right) + var(--menu-pi)) .5rem calc(env(safe-area-inset-left) + var(--menu-pi));
 }
 
-.menu-wrapper a {
+.menu-wrapper ::deep a {
     align-items: center;
     color: inherit;
     display: flex;
+    font-weight: 700;
     line-height: 1.3;
     text-decoration: none;
+}
+
+.menu-wrapper ::deep .menu-home {
+    font-size: 1.125rem;
+}
+
+.menu-wrapper ::deep .menu-home span {
+    padding: .75rem .5rem;
+}
+
+.menu-wrapper ::deep .menu-home[aria-current="page"] span,
+.menu-main ::deep a[aria-current="page"] {
+    background-image: linear-gradient(to right, var(--color-green), var(--color-blue));
+    background-position: center bottom .3rem;
+    background-repeat: no-repeat;
+    background-size: calc(100% - 1rem) .2rem;
+}
+
+.menu-wrapper ::deep a:focus-visible,
+.menu-toggle:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
 }
 
 .menu-toggle {
@@ -42,20 +65,22 @@
     overflow-y: auto;
 }
 
-.menu-main a {
+.menu-main ::deep a {
     box-sizing: border-box;
     flex-shrink: 0;
-    font-weight: 700;
     min-height: 2.75rem;
     padding: .5rem .75rem;
 }
 
-.menu-main a:hover {
-    background-color: hsl(240, 0%, 85%);
-    color: black;
+.menu-main ::deep a:hover {
+    background-color: hsl(240, 10%, 25%);
 }
 
 @media (width < 70rem) {
+    .menu-main ::deep a:focus-visible {
+        outline-offset: -3px;
+    }
+
     .menu-toggle[aria-expanded="false"] + .menu-main {
         display: none;
     }
@@ -74,7 +99,7 @@
         overflow: visible;
     }
 
-    .menu-main a {
+    .menu-main ::deep a {
         padding-inline: .5rem;
         white-space: nowrap;
     }

@@ -22,16 +22,6 @@ namespace FirstSaturdayOrga.Services.App {
                     e.Province
                 )).ToList();
         }
-        public async Task<List<FSEventListItem>> GetAllPostCovidEventsAsync(CancellationToken ct = default) {
-            var allFsData = await _allFsDataSource.GetAllFSDataAsync(ct);
-
-            return allFsData.Where(p => p.Year > 2020)
-                .Select(e => new FSEventListItem(
-                    GetMonthNameByNr(e.Month),
-                    e.City,
-                    e.Province
-                )).ToList();
-        }
         public async Task<List<FSEventNumbersListItem>> GetAllPostCovidEventNumbersAsync(CancellationToken ct = default) {
             var allFsData = await _allFsDataSource.GetAllFSDataAsync(ct);
 
@@ -40,6 +30,7 @@ namespace FirstSaturdayOrga.Services.App {
                     e.Year,
                     GetMonthNameByNr(e.Month),
                     e.City,
+                    e.Province,
                     e.AgentsEnl,
                     e.AgentsRes,
                     e.AgentsEnl + e.AgentsRes,
@@ -133,6 +124,7 @@ namespace FirstSaturdayOrga.Services.App {
                     e.Year,
                     GetMonthNameByNr(e.Month),
                     e.City,
+                    e.Province,
                     e.AgentsEnl,
                     e.AgentsRes,
                     e.AgentsEnl + e.AgentsRes,

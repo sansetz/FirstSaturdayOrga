@@ -1,46 +1,111 @@
 ﻿@using FirstSaturdayOrga.Contracts
 
-<TableCard Title="@Year.ToString()"
-    HeaderColor="@HeaderColor"
-    TableClass="dash-table__table--post"
->
+<TableCard Title="Alle FS-en Post-Covid" HeaderColor="@HeaderColor">
     <thead>
         <tr>
-            <th>Year</th>
-            <th>Month</th>
-            <th>City</th>
-            <th>Agents ENL</th>
-            <th>Agents RES</th>
-            <th>Agents Total</th>
-            <th>Most Agents</th>
-            <th>AP ENL</th>
-            <th>AP RES</th>
-            <th>AP Total</th>
-            <th>Most Ap</th>
+            <th scope="col">Plaats en datum</th>
+            <th scope="col">Provincie</th>
+            <th scope="col">Agents ENL</th>
+            <th scope="col">Agents RES</th>
+            <th scope="col">Agents totaal</th>
+            <th scope="col">Meeste agents</th>
+            <th scope="col">AP ENL</th>
+            <th scope="col">AP RES</th>
+            <th scope="col">AP totaal</th>
+            <th scope="col">Meeste AP</th>
         </tr>
     </thead>
-    <tbody>    
-
+    <tbody>
         @foreach (var fsEvent in FSEvents) {
             <tr>
-                <td>@fsEvent.Year</td>
-                <td>@fsEvent.Month</td>
-                <td>@fsEvent.City</td>
-                <td>@fsEvent.AgentsEnl</td>
-                <td>@fsEvent.AgentsRes</td>
+                <th scope="row">
+                    @fsEvent.City
+                    <span class="event-date">@fsEvent.Month @fsEvent.Year</span>
+                </th>
+                <td>@fsEvent.Province</td>
+                <td class="@GetWinClass(fsEvent.MostAgents, "ENL")">@fsEvent.AgentsEnl</td>
+                <td class="@GetWinClass(fsEvent.MostAgents, "RES")">@fsEvent.AgentsRes</td>
                 <td>@fsEvent.AgentsTotal</td>
-                <td>@fsEvent.MostAgents</td>
-                <td>@fsEvent.ApEnl</td>
-                <td>@fsEvent.ApRes</td>
+                <td class="@GetWinClass(fsEvent.MostAgents)">@fsEvent.MostAgents</td>
+                <td class="@GetWinClass(fsEvent.MostAp, "ENL")">@fsEvent.ApEnl</td>
+                <td class="@GetWinClass(fsEvent.MostAp, "RES")">@fsEvent.ApRes</td>
                 <td>@fsEvent.ApTotal</td>
-                <td>@fsEvent.MostAp</td>
+                <td class="@GetWinClass(fsEvent.MostAp)">@fsEvent.MostAp</td>
             </tr>
         }
     </tbody>
+    <tfoot>
+        @{
+            var agentsEnl = FSEvents.Sum(e => e.AgentsEnl);
+            var agentsRes = FSEvents.Sum(e => e.AgentsRes);
+            var agentsWinner = GetWinner(agentsEnl, agentsRes);
+            var agentsWins = GetWins(FSEvents.Select(e => e.MostAgents));
+            var apEnl = FSEvents.Sum(e => e.ApEnl);
+            var apRes = FSEvents.Sum(e => e.ApRes);
+            var apWinner = GetWinner(apEnl, apRes);
+            var apWins = GetWins(FSEvents.Select(e => e.MostAp));
+        }
+        <tr class="row--totals">
+            <th scope="row" class="cell--totals">Totaal</th>
+            <td class="cell--totals"></td>
+            <td class="cell--totals @GetWinClass(agentsWinner, "ENL")">@agentsEnl</td>
+            <td class="cell--totals @GetWinClass(agentsWinner, "RES")">@agentsRes</td>
+            <td class="cell--totals">@FSEvents.Sum(e => e.AgentsTotal)</td>
+            <td class="cell--totals @GetWinClass(agentsWins.Winner)">@agentsWins.Display</td>
+            <td class="cell--totals @GetWinClass(apWinner, "ENL")">@apEnl</td>
+            <td class="cell--totals @GetWinClass(apWinner, "RES")">@apRes</td>
+            <td class="cell--totals">@FSEvents.Sum(e => e.ApTotal)</td>
+            <td class="cell--totals @GetWinClass(apWins.Winner)">@apWins.Display</td>
+        </tr>
+    </tfoot>
 </TableCard>
 
 @code {
-    [Parameter] public int Year { get; set; }
-    [Parameter] public IReadOnlyList<FSEventNumbersListItem> FSEvents { get; set; } = [];
-    [Parameter] public HeaderColor HeaderColor { get; set; } = HeaderColor.Red;
+    [Parameter, EditorRequired] public IReadOnlyList<FSEventNumbersListItem> FSEvents { get; set; } = [];
+    [Parameter] public HeaderColor HeaderColor { get; set; } = HeaderColor.LightGray;
+
+    private static string GetWinClass(
+        string? winner,
+        string? faction = null
+    ) {
+        if (faction != null && faction != winner) {
+            return "";
+        }
+
+        return winner switch {
+            "ENL" => "cell--enl-win",
+            "RES" => "cell--res-win",
+            _ => ""
+        };
+    }
+
+    private static string GetWinner(
+        long? enl,
+        long? res
+    ) {
+        return enl > res ? "ENL" : res > enl ? "RES" : "Gelijk";
+    }
+
+    private static (string Winner, string Display) GetWins(
+        IEnumerable<string?> winners
+    ) {
+        var enl = 0;
+        var res = 0;
+        foreach (var faction in winners) {
+            if (faction == "ENL") {
+                enl++;
+            } else if (faction == "RES") {
+                res++;
+            }
+        }
+
+        var winner = GetWinner(enl, res);
+        var display = winner switch {
+            "ENL" => $"ENL {enl}x - RES {res}x",
+            "RES" => $"RES {res}x - ENL {enl}x",
+            _ => "Gelijk"
+        };
+
+        return (winner, display);
+    }
 }

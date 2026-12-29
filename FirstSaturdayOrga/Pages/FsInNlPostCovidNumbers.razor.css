@@ -1,15 +1,94 @@
-﻿body {
-}
-.dashboard {
+﻿.dashboard {
     max-width: 1800px;
     margin: 0 auto;
-    padding: 24px;
+    padding: 24px clamp(8px, 2vw, 24px);
 }
 
-.dashboard-grid {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: 30% 30% 30%;
-    align-items: start;
+.dashboard ::deep .dash-table__table-wrapper {
+    max-height: 70dvh;
+    overflow: auto;
 }
 
+.dashboard ::deep .dash-table__table {
+    table-layout: auto;
+}
+
+@supports (timeline-scope: --table-scroll) and (animation-timeline: scroll(x)) {
+    .dashboard ::deep .dash-table {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        timeline-scope: --table-scroll;
+    }
+
+    .dashboard ::deep .dash-table__table-wrapper {
+        grid-area: 2 / 1;
+        scroll-timeline: --table-scroll x;
+    }
+
+    .dashboard ::deep .dash-table::after {
+        content: "";
+        grid-area: 2 / 1;
+        justify-self: end;
+        z-index: 4;
+        width: 14px;
+        pointer-events: none;
+        background: linear-gradient(to left, rgb(17 24 39 / 18%), transparent);
+        opacity: 0;
+        animation: scroll-shadow linear both;
+        animation-timeline: --table-scroll;
+        animation-range: calc(100% - 14px) 100%;
+    }
+}
+
+@keyframes scroll-shadow {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.dashboard ::deep thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.dashboard ::deep th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 9rem;
+    width: 11rem;
+    max-width: 11rem;
+    white-space: normal;
+    overflow-wrap: break-word;
+    border-right: 1px solid #eef0f3;
+}
+
+.dashboard ::deep thead th:first-child {
+    z-index: 3;
+}
+
+.dashboard ::deep tbody th {
+    background: white;
+    font-weight: 600;
+}
+
+.dashboard ::deep tbody tr:nth-child(even) th {
+    background: #fcfcfd;
+}
+
+.dashboard ::deep .event-date {
+    display: block;
+    font-weight: 400;
+}
+
+.dashboard ::deep tfoot td {
+    white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+    .dashboard ::deep .dash-table__table th,
+    .dashboard ::deep .dash-table__table td {
+        font-size: 0.875rem;
+        padding-inline: 8px;
+    }
+}

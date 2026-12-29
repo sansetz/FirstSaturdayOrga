@@ -4,6 +4,7 @@
         int Year,
         string Month,
         string City,
+        string Province,
         int? AgentsEnl,
         int? AgentsRes,
         int? AgentsTotal,

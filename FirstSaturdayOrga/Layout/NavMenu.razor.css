@@ -19,6 +19,8 @@
     justify-content: space-between;
     margin-inline: auto;
     max-inline-size: var(--menu-desktop-w, 100%);
+    position: relative;
+    z-index: 5;
     padding: var(--menu-pb) calc(env(safe-area-inset-right) + var(--menu-pi)) var(--menu-pb) calc(env(safe-area-inset-left) + var(--menu-pi));
 }
 
@@ -50,6 +52,7 @@
     inset: 0 var(--menu-flyout-offset, 0) 0 0;
     justify-content: space-between;
     padding: var(--menu-flyout-p, 4ch 2ch 2ch);
+    overflow-y: auto;
     position: fixed;
     transform: translateX(-100%);
     transition: transform var(--menu-trsdu) var(--menu-trstf);
@@ -78,9 +81,20 @@
         background-color: hsl(240, 0%, 85%);
         color: black;
     }
-@media (min-width: 768px) {
-    .menu-cta, .menu-main {
+@media (min-width: 80rem) {
+    .menu-cta {
         flex: unset;
+    }
+
+    .menu-main {
+        gap: 0;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .menu-main a {
+        padding-inline: 1rem;
+        white-space: nowrap;
     }
 
     .menu-flyout {
@@ -104,7 +118,7 @@
     }
 }
 /* === Prevent Scrolling, when flyout is visible === */
-@media (max-width: 767px) {
+@media (width < 80rem) {
     body:has(.menu-wrapper):has(input:checked) {
         overflow: hidden;
     }

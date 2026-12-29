@@ -1,0 +1,23 @@
+.section-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    background-color: var(--color-grey);
+    background-clip: content-box;
+}
+
+.section-navigation ::deep a {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    text-align: center;
+}
+
+.section-navigation ::deep a:hover {
+    background-color: hsl(0, 3%, 13%);
+}
+
+.section-navigation ::deep a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}

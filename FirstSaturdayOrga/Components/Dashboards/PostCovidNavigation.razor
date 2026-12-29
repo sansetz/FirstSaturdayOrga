@@ -1,14 +1,4 @@
-﻿<div class="navigation-container">
-    <nav class="navbar">
-        <ul>
-            <li><a href="/postcovid">Locaties</a></li>
-            <li><a href="/postcovidnumbers">Numbersssss</a></li>
-        </ul>
-    </nav>
-</div>
-
-
-
-@code {
-    [Parameter] public string CurrentPage { get; set; }
-}
+<SectionNavigation Label="FS in NL post-covid">
+    <NavLink href="/postcovid" Match="NavLinkMatch.All">Locaties</NavLink>
+    <NavLink href="/postcovidnumbers" Match="NavLinkMatch.All">Numbersssss</NavLink>
+</SectionNavigation>

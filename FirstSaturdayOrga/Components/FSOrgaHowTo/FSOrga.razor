@@ -4,7 +4,7 @@
 
 <div class="page-container">
     <div class="nav-column">
-        <FSOrgaNavigation CurrentPage=@PageTitle />
+        <FSOrgaNavigation />
 
     </div>
 
@@ -20,7 +20,6 @@
 </div>
 
 @code {
-    [Parameter] public string PageTitle { get; set; }
     [Parameter] public RenderFragment? RequiredContent { get; set; }
     [Parameter] public RenderFragment? OptionalContent { get; set; }
 

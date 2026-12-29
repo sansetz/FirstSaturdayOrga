@@ -1,16 +1,5 @@
-﻿<div class="navigation-container">    
-    <nav class="navbar">
-        <ul>
-            <li><a href="/preparation">Voorbereiding</a></li>
-            <li><a href="/fsday">Dag van FS</a></li>
-            <li><a href="/aftercare">Nazorg</a></li>
-        </ul>
-    </nav>
-</div>
-
-
-
-@code {
-    [Parameter] public string CurrentPage { get; set; }
-
-}
+<SectionNavigation Label="Hoe FS organiseren?">
+    <NavLink href="/preparation" Match="NavLinkMatch.All">Voorbereiding</NavLink>
+    <NavLink href="/fsday" Match="NavLinkMatch.All">Dag van FS</NavLink>
+    <NavLink href="/aftercare" Match="NavLinkMatch.All">Nazorg</NavLink>
+</SectionNavigation>

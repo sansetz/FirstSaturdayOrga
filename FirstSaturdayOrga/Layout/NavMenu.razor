@@ -1,24 +1,41 @@
-﻿@*Website: https://dev.to/madsstoumann/mobile-to-desktop-menu-in-2-lines-of-css-4ikn *@
-
-<header class="menu-wrapper">
-    <a href="/" class="menu-home">
-        <img class="logo" src="images/fs-xf.png" />
-    </a>
-    <label class="menu-toggle-label" aria-label="Toggle flyout menu">
-        <input type="checkbox" class="menu-toggle">
-    </label>
-    <div class="menu-flyout">
-        <nav class="menu-main">
-            <a href="/telegram">Telegram groepen</a>
-            <a href="/whereisfs">Waar is de FS?</a>
-            <a href="/preparation">Hoe FS organiseren?</a>
-            <a href="/precovid">FS in NL pre-covid</a>
-            <a href="/postcovid">FS in NL post-covid</a>
-            <a href="/photos">Groepfoto's</a>
-        </nav>
-    </div>
+﻿<header class="menu-wrapper" @onkeydown="HandleKeyDownAsync">
+    <NavLink href="/" Match="NavLinkMatch.All" class="menu-home" @onclick="CloseMenu">
+        <img class="logo" src="images/fs-xf.png" alt="" />
+        <span>Home</span>
+    </NavLink>
+    <button type="button" class="menu-toggle" @ref="_menuToggle"
+            aria-expanded="@(_isOpen ? "true" : "false")" aria-controls="main-navigation"
+            @onclick="ToggleMenu">
+        @(_isOpen ? "Sluiten" : "Menu")
+    </button>
+    <nav id="main-navigation" class="menu-main" aria-label="Hoofdnavigatie">
+        <NavLink href="/telegram" @onclick="CloseMenu">Telegram groepen</NavLink>
+        <NavLink href="/whereisfs" @onclick="CloseMenu">Waar is de FS?</NavLink>
+        <NavLink href="/preparation" @onclick="CloseMenu">Hoe FS organiseren?</NavLink>
+        <NavLink href="/precovid" @onclick="CloseMenu">FS in NL pre-covid</NavLink>
+        <NavLink href="/postcovid" @onclick="CloseMenu">FS in NL post-covid</NavLink>
+        <NavLink href="/photos" @onclick="CloseMenu">Groepfoto's</NavLink>
+    </nav>
 </header>
 
 @code {
+    private ElementReference _menuToggle;
+    private bool _isOpen;
 
+    private void ToggleMenu() {
+        _isOpen = !_isOpen;
+    }
+
+    private void CloseMenu() {
+        _isOpen = false;
+    }
+
+    private async Task HandleKeyDownAsync(
+        KeyboardEventArgs args
+    ) {
+        if (_isOpen && args.Key == "Escape") {
+            CloseMenu();
+            await _menuToggle.FocusAsync();
+        }
+    }
 }

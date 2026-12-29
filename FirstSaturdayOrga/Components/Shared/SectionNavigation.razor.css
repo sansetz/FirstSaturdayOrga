@@ -1,23 +1,49 @@
 .section-navigation {
     display: flex;
     flex-wrap: wrap;
-    padding: 10px;
-    background-color: var(--color-grey);
-    background-clip: content-box;
+    justify-content: center;
+    gap: .5rem;
+    padding: .5rem;
+    background-color: hsl(240, 10%, 22%);
 }
 
 .section-navigation ::deep a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    padding: .625rem 1rem;
+    border-radius: .25rem;
     color: white;
-    text-decoration: none;
-    padding: 10px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.3;
     text-align: center;
+    text-decoration: none;
 }
 
 .section-navigation ::deep a:hover {
-    background-color: hsl(0, 3%, 13%);
+    background-color: hsl(240, 10%, 32%);
 }
 
 .section-navigation ::deep a[aria-current="page"] {
-    text-decoration: underline;
-    text-underline-offset: .25em;
+    color: var(--color-black);
+    background-color: white;
+    background-image: linear-gradient(to right, var(--color-green), var(--color-blue));
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: 100% .25rem;
+}
+
+.section-navigation ::deep a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 2px;
+}
+
+@media (width < 24rem) {
+    .section-navigation ::deep a {
+        flex-grow: 1;
+        padding-inline: .375rem;
+    }
 }

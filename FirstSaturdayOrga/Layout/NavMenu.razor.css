@@ -9,13 +9,12 @@
     --menu-bg: hsl(240, 10%, 10%);
     --menu-trsdu: .2s;
     --menu-trstf: cubic-bezier(.4, 0, .2, 1);
-    --menu-pb: .75em;
-    --menu-pi: .35em;
+    --menu-pb: .5rem;
+    --menu-pi: 1rem;
     align-items: center;
     background: var(--menu-bg);
-    color: var(--menu--c, hsl(240, 0%, 85%));
+    color: white;
     display: flex;
-    font-size: var(--menu-fz, .75rem);
     justify-content: space-between;
     margin-inline: auto;
     max-inline-size: var(--menu-desktop-w, 100%);
@@ -31,12 +30,13 @@
         color: inherit;
         display: flex;
         gap: .5ch; /* gap between icon and text */
-        line-height: var(--menu-a-lh, 2.5);
+        line-height: 1.3;
         transition: color var(--menu-trsdu) var(--menu-trstf);
         text-decoration: none;
     }
 
 .menu-toggle-label {
+    padding: .625rem;
     z-index: 1;
 }
 
@@ -46,10 +46,11 @@
     color: var(--menu-flyout-c, inherit);
     display: flex;
     flex-direction: column;
-    font-size: 150%;
+    font-size: 1.125rem;
     inset: 0 var(--menu-flyout-offset, 0) 0 0;
     justify-content: space-between;
-    padding: var(--menu-flyout-p, 4ch 2ch 2ch);
+    padding: 4.25rem 1rem 1rem;
+    overflow-y: auto;
     position: fixed;
     transform: translateX(-100%);
     transition: transform var(--menu-trsdu) var(--menu-trstf);
@@ -68,17 +69,21 @@
 }
 
 .menu-main {
-    gap: clamp(0.5rem, -3.875rem + 14vw, 4rem);
+    gap: .5rem;
 }
+
 .menu-main a {
-    padding: 20px;
+    font-weight: 700;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
 }
 
     .menu-main a:hover {
         background-color: hsl(240, 0%, 85%);
         color: black;
     }
-@media (min-width: 768px) {
+
+@media (min-width: 70rem) {
     .menu-cta, .menu-main {
         flex: unset;
     }
@@ -87,32 +92,30 @@
         --menu-flyout-dir: row;
         display: contents;
         color: inherit;
-        font-size: 150%;
+    }
+
+    .menu-main {
+        gap: clamp(.5rem, 5vw - 3rem, 2rem);
+    }
+
+    .menu-main a {
+        padding-inline: .5rem;
+        white-space: nowrap;
     }
 
     .menu-toggle-label {
         display: none;
     }
-
-    .menu-wrapper { /* stretch background-color to edge-of-screen */
-        border-image: conic-gradient(var(--menu-bg, hsl(240, 10%, 10%)) 0 0) fill 0//100vw;
-        clip-path: polygon(-100vw 0, 100vw 0, 100vw 100%, -100vw 100%);
-    }
-
-    .logo {
-        width: 100px;
-    }
 }
 /* === Prevent Scrolling, when flyout is visible === */
-@media (max-width: 767px) {
+@media (width < 70rem) {
+    .menu-wrapper {
+        position: relative;
+        z-index: 2; /* Keep the flyout above dashboard markers and their tooltips. */
+    }
+
     body:has(.menu-wrapper):has(input:checked) {
         overflow: hidden;
-    }
-}
-
-@media(hover: hover) {
-    .menu-wrapper a:hover {
-        color: var(--menu-a-h-c, hsl(240, 0%, 100%));
     }
 }
 

@@ -16,17 +16,3 @@
         </div>
     </div>
 }
-
-@code {
-    [Parameter, EditorRequired] public string Src { get; set; } = "";
-    [Parameter] public string Alt { get; set; } = "";
-    [Parameter] public string? Caption { get; set; }
-
-    // zodat je jouw howto-img / modifiers kunt blijven gebruiken
-    [Parameter] public string CssClass { get; set; } = "howto-img";
-
-    private bool _isOpen;
-
-    private void Open() => _isOpen = true;
-    private void Close() => _isOpen = false;
-}

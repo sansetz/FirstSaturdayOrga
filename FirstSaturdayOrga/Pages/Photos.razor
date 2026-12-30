@@ -1,20 +1,7 @@
 ﻿@page "/photos"
-@using FirstSaturdayOrga.Services.App
-@inject HttpClient HttpClient
-@inject PhotoService PhotoService
-
 
 <div class="photos">
     @foreach (var photo in AllPhotos) {
         <FSPhoto PhotoName="@photo" />
     }
 </div>
-
-
-@code {
-    private List<string> AllPhotos = [];
-
-    protected override async Task OnInitializedAsync() {
-        AllPhotos = await PhotoService.GetAllPhotosAsync();
-    }
-}

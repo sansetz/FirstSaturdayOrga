@@ -1,6 +1,4 @@
-﻿@using FirstSaturdayOrga.Contracts
-
-<TableCard Title="Alle FS-en Post-Covid" HeaderColor="@HeaderColor">
+﻿<TableCard Title="Alle FS-en Post-Covid" HeaderColor="@HeaderColor">
     <thead>
         <tr>
             <th scope="col">Plaats en datum</th>
@@ -35,77 +33,17 @@
         }
     </tbody>
     <tfoot>
-        @{
-            var agentsEnl = FSEvents.Sum(e => e.AgentsEnl);
-            var agentsRes = FSEvents.Sum(e => e.AgentsRes);
-            var agentsWinner = GetWinner(agentsEnl, agentsRes);
-            var agentsWins = GetWins(FSEvents.Select(e => e.MostAgents));
-            var apEnl = FSEvents.Sum(e => e.ApEnl);
-            var apRes = FSEvents.Sum(e => e.ApRes);
-            var apWinner = GetWinner(apEnl, apRes);
-            var apWins = GetWins(FSEvents.Select(e => e.MostAp));
-        }
         <tr class="row--totals">
             <th scope="row" class="cell--totals">Totaal</th>
             <td class="cell--totals"></td>
-            <td class="cell--totals @GetWinClass(agentsWinner, "ENL")">@agentsEnl</td>
-            <td class="cell--totals @GetWinClass(agentsWinner, "RES")">@agentsRes</td>
-            <td class="cell--totals">@FSEvents.Sum(e => e.AgentsTotal)</td>
-            <td class="cell--totals @GetWinClass(agentsWins.Winner)">@agentsWins.Display</td>
-            <td class="cell--totals @GetWinClass(apWinner, "ENL")">@apEnl</td>
-            <td class="cell--totals @GetWinClass(apWinner, "RES")">@apRes</td>
-            <td class="cell--totals">@FSEvents.Sum(e => e.ApTotal)</td>
-            <td class="cell--totals @GetWinClass(apWins.Winner)">@apWins.Display</td>
+            <td class="cell--totals @GetWinClass(_agentsWinner, "ENL")">@_agentsEnl</td>
+            <td class="cell--totals @GetWinClass(_agentsWinner, "RES")">@_agentsRes</td>
+            <td class="cell--totals">@_agentsTotal</td>
+            <td class="cell--totals @GetWinClass(_agentsWins.Winner)">@_agentsWins.Display</td>
+            <td class="cell--totals @GetWinClass(_apWinner, "ENL")">@_apEnl</td>
+            <td class="cell--totals @GetWinClass(_apWinner, "RES")">@_apRes</td>
+            <td class="cell--totals">@_apTotal</td>
+            <td class="cell--totals @GetWinClass(_apWins.Winner)">@_apWins.Display</td>
         </tr>
     </tfoot>
 </TableCard>
-
-@code {
-    [Parameter, EditorRequired] public IReadOnlyList<FSEventNumbersListItem> FSEvents { get; set; } = [];
-    [Parameter] public HeaderColor HeaderColor { get; set; } = HeaderColor.LightGray;
-
-    private static string GetWinClass(
-        string? winner,
-        string? faction = null
-    ) {
-        if (faction != null && faction != winner) {
-            return "";
-        }
-
-        return winner switch {
-            "ENL" => "cell--enl-win",
-            "RES" => "cell--res-win",
-            _ => ""
-        };
-    }
-
-    private static string GetWinner(
-        long? enl,
-        long? res
-    ) {
-        return enl > res ? "ENL" : res > enl ? "RES" : "Gelijk";
-    }
-
-    private static (string Winner, string Display) GetWins(
-        IEnumerable<string?> winners
-    ) {
-        var enl = 0;
-        var res = 0;
-        foreach (var faction in winners) {
-            if (faction == "ENL") {
-                enl++;
-            } else if (faction == "RES") {
-                res++;
-            }
-        }
-
-        var winner = GetWinner(enl, res);
-        var display = winner switch {
-            "ENL" => $"ENL {enl}x - RES {res}x",
-            "RES" => $"RES {res}x - ENL {enl}x",
-            _ => "Gelijk"
-        };
-
-        return (winner, display);
-    }
-}

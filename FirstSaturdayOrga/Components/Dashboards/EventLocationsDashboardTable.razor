@@ -1,6 +1,4 @@
-﻿@using FirstSaturdayOrga.Contracts
-
-<TableCard Title="@Title"
+﻿<TableCard Title="@Title"
     HeaderColor="@HeaderColor"
     TableClass="dash-table__table--pre">
     @if (ShowHeaders) {
@@ -22,11 +20,3 @@
         }
     </tbody>
 </TableCard>
-
-@code {
-    [Parameter] public string Title { get; set; } = "All FS";
-    [Parameter] public IReadOnlyList<FSEventListItem> FSEvents { get; set; } = [];
-    [Parameter] public HeaderColor HeaderColor { get; set; } = HeaderColor.Red;
-    [Parameter] public bool ShowHeaders { get; set; } = false;
-
-}

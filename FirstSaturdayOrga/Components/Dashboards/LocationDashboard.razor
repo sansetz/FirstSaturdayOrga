@@ -36,9 +36,3 @@
 
     </div>
 </div>
-
-@code {
-    [Parameter] public string Title { get; set; } = "First Saturdays in Nederland";
-    [Parameter] public IReadOnlyDictionary<int, List<FSEventListItem>> FSEvents { get; set; } = new Dictionary<int, List<FSEventListItem>>();
-    [Parameter] public IReadOnlyList<RenderMapMarker> Markers { get; set; } = [];
-}
